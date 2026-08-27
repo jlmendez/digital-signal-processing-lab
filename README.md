@@ -1,27 +1,74 @@
 # Digital Signal Processing Lab
 
-A practical DSP portfolio covering noise and SNR, Fourier analysis, wavelets, digital filter design, and time-frequency methods with telecommunications and geoscience applications.
+[![CI](https://github.com/jlmendez/digital-signal-processing-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/jlmendez/digital-signal-processing-lab/actions/workflows/ci.yml)
 
-## Highlights
+A practical DSP portfolio organized as a small reusable toolkit for **signal generation, noise/SNR analysis, Fourier methods, wavelets, digital filtering and time-frequency analysis**, with telecommunications and geoscience applications.
 
-- White, pink, and brown noise generation
-- RMS and SNR calculations
-- FFT spectral analysis
-- STFT and continuous wavelet transforms
-- Butterworth band-pass and notch filter design
-- Spectrogram time-frequency resolution experiments
+## Signal-processing map
 
-## Tech stack
+```mermaid
+flowchart LR
+    A[Synthetic / measured signal] --> B[Signal models]
+    B --> C[Noise models]
+    C --> D[SNR / RMS]
+    B --> E[FFT / spectrum]
+    B --> F[STFT / spectrogram]
+    B --> G[CWT / wavelets]
+    B --> H[Filter design]
+    H --> I[Butterworth / notch / filter bank]
+    E --> J[Frequency-domain interpretation]
+    F --> K[Time-frequency interpretation]
+    G --> K
+    D --> L[Communications metrics]
+```
 
-Python · NumPy · SciPy · PyWavelets · digital signal processing
+## What this demonstrates
+
+- white, pink and brown noise synthesis;
+- RMS and signal-to-noise ratio calculations;
+- FFT-based spectral decomposition;
+- STFT and spectrogram resolution experiments;
+- continuous wavelet transform helpers;
+- Butterworth, notch and reusable filter-bank design;
+- synthetic waveform generation;
+- communications-oriented numerical helpers;
+- clean separation of methods into small inspectable modules.
+
+## Numerical validation
+
+The test suite checks mathematical properties rather than only importing modules.
+
+| Check | Expected behavior |
+|---|---|
+| RMS of a unit-amplitude sine | approximately `1/sqrt(2)` |
+| Equal signal/noise RMS | SNR approximately `0 dB` |
+| Colored-noise generator | finite output with standard deviation near `1` |
+| CI | executes these checks on every push / pull request |
 
 ## Repository structure
 
-- `src/noise_snr.py` — noise generation and SNR utilities
-- `src/fourier_wavelets.py` — FFT, STFT, and CWT examples
-- `src/filter_design.py` — Butterworth and notch filter design
-- `src/spectrograms.py` — time-frequency resolution experiments
-- `requirements.txt` — Python dependencies
+```text
+.
+├── notebooks/
+│   ├── README.md
+│   └── dsp_workbench.ipynb
+├── src/
+│   ├── communications.py
+│   ├── filter_bank.py
+│   ├── filter_design.py
+│   ├── fourier_tools.py
+│   ├── fourier_wavelets.py
+│   ├── noise_models.py
+│   ├── noise_snr.py
+│   ├── signals.py
+│   ├── spectrograms.py
+│   └── wavelet_tools.py
+├── tests/
+│   └── test_signal_quality.py
+├── .github/workflows/
+│   └── ci.yml
+└── requirements.txt
+```
 
 ## Run
 
@@ -36,8 +83,11 @@ python src/filter_design.py
 python src/spectrograms.py
 ```
 
-The examples generate their own synthetic signals, so no external dataset is required.
+Run the automated checks with:
 
-## Portfolio context
+```bash
+pip install pytest
+pytest -q
+```
 
-This repository distills a larger collection of signal-processing experiments into small, reusable Python modules that make the underlying numerical methods easy to inspect and extend.
+The examples generate their own synthetic signals, so no external dataset is required. The modular structure makes the numerical methods easy to inspect, test, combine and extend into application-specific workflows.
